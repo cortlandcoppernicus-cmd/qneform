@@ -1,0 +1,32 @@
+[package]
+name = "qneform"
+version = "0.1.0-epsilon"
+edition = "2021"
+authors = ["The Scribes"]
+description = "QnEform: A quantum-native programming language. Layer 0 Bootstrap."
+license = "Apache-2.0"
+repository = "https://github.com/cortlandcoppernicus-cmd/qneform"
+
+[[bin]]
+name = "qneform"
+path = "src/main.rs"
+
+[dependencies]
+regex = "1.10"
+lazy_static = "1.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+clap = { version = "4.4", features = ["derive"] }
+colored = "2.0"
+anyhow = "1.0"
+thiserror = "1.0"
+nalgebra = "0.32"
+num-complex = "0.4"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
